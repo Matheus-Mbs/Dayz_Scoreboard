@@ -1,0 +1,15 @@
+{
+  "name": "skyline-scoreboard",
+  "version": "1.0.0",
+  "description": "Scoreboard web do killfeed da SKYLINE BRASIL 3PP (DayZ). Lê um SQLite alimentado por exports do DiscordChatExporter e apresenta ranking, busca de players, armas preferidas, K/D e nêmesis em interface web dark.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite src/server.js",
+    "dev": "node --experimental-sqlite --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": ["dayz", "killfeed", "scoreboard", "skyline"],
+  "license": "MIT"
+}

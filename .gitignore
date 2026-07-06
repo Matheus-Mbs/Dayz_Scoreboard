@@ -1,0 +1,29 @@
+# Dependências (projeto não tem nenhuma hoje, mas cobre se um dia usar)
+node_modules/
+package-lock.json
+
+# Segredos / config local (BACKFILL_TOKEN, DB_PATH etc. quando testado localmente)
+.env
+.env.*
+!.env.example
+
+# Banco de dados (killfeed.db vive só na VPS; nunca commitar dado real de players)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Exports/backfill temporários (o próprio import.js/dce-sync.sh geram e apagam,
+# mas cobre caso algo pare no meio ou rode localmente)
+killfeed-export/
+*.tmp.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+Thumbs.db
+*.swp

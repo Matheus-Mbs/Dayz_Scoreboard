@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KILLFEED · Scoreboard SKYLINE 3PP — by Ksycho</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ═══════════════ CAMADA DECORATIVA: TEMPESTADE ═══════════════ -->
+<div class="storm-layer" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="glow-soft"><feGaussianBlur stdDeviation="1.5" /></filter>
+    </defs>
+
+    <!-- Raio 1: esquerda, ramificado -->
+    <g class="flash">
+      <path class="bolt" stroke-width="1.6" d="M 180 0
+        L 220 80 L 200 110 L 260 200 L 230 230 L 300 340
+        L 270 360 L 340 460 L 310 480 L 360 560" />
+      <path class="bolt" stroke-width="1" opacity="0.7" d="M 260 200 L 310 240 L 290 270 L 340 310" />
+      <path class="bolt" stroke-width="1" opacity="0.7" d="M 300 340 L 350 360 L 330 390 L 380 420" />
+      <path class="bolt" stroke-width="0.8" opacity="0.55" d="M 340 460 L 290 480 L 310 500 L 280 540" />
+    </g>
+
+    <!-- Raio 2: centro, principal (mais imponente) -->
+    <g class="flash flash-2">
+      <path class="bolt" stroke-width="1.8" d="M 700 0
+        L 720 60 L 690 95 L 740 180 L 700 220 L 760 310
+        L 720 350 L 790 440 L 750 470 L 810 560 L 770 600
+        L 830 700" />
+      <path class="bolt" stroke-width="1.1" opacity="0.75" d="M 740 180 L 790 210 L 770 235 L 820 280 L 800 310" />
+      <path class="bolt" stroke-width="1.1" opacity="0.75" d="M 760 310 L 700 340 L 720 370 L 670 400" />
+      <path class="bolt" stroke-width="1.1" opacity="0.7" d="M 790 440 L 860 470 L 840 490 L 890 520" />
+      <path class="bolt" stroke-width="0.9" opacity="0.55" d="M 810 560 L 780 590 L 800 620 L 770 650" />
+      <path class="bolt" stroke-width="0.8" opacity="0.5" d="M 830 700 L 880 720 L 860 740 L 900 760" />
+    </g>
+
+    <!-- Raio 3: direita, mais sutil -->
+    <g class="flash" style="animation-delay: 6s; animation-duration: 11s;">
+      <path class="bolt" stroke-width="1.2" opacity="0.75" d="M 1180 0
+        L 1200 70 L 1170 100 L 1220 180 L 1190 210 L 1240 290 L 1210 320 L 1260 400" />
+      <path class="bolt" stroke-width="0.8" opacity="0.5" d="M 1220 180 L 1270 210 L 1250 240 L 1290 270" />
+      <path class="bolt" stroke-width="0.8" opacity="0.45" d="M 1240 290 L 1190 320 L 1210 350 L 1170 380" />
+    </g>
+
+    <!-- Raio 4: canto inferior esquerdo, fino -->
+    <g class="flash" style="animation-delay: 9s; animation-duration: 13s;">
+      <path class="bolt" stroke-width="0.9" opacity="0.55" d="M 80 900
+        L 100 820 L 70 790 L 120 720 L 90 680 L 140 600 L 110 560" />
+      <path class="bolt" stroke-width="0.7" opacity="0.4" d="M 120 720 L 170 740 L 150 770 L 190 790" />
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="site">
+  <div class="brand">
+    <h1>KILL<em>FEED</em></h1>
+    <span class="tag">SKYLINE 3PP · SCOREBOARD · by Ksycho</span>
+  </div>
+  <div class="period" id="period">Carregando…</div>
+</header>
+
+<!-- ═══════════════ CONTEÚDO ═══════════════ -->
+<main class="container">
+
+  <!-- Faixa de estatísticas -->
+  <section class="stats-strip" id="stats-strip">
+    <div class="stat"><div class="label">Carregando</div><div class="value">…</div></div>
+  </section>
+
+  <!-- Busca -->
+  <section class="search-shell">
+    <input
+      id="search"
+      class="search-input"
+      type="text"
+      placeholder="PESQUISAR JOGADOR — nome parcial, sem acento, ignora espaços…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7" />
+      <line x1="21" y1="21" x2="16.5" y2="16.5" />
+    </svg>
+    <div class="suggestions" id="suggestions" role="listbox"></div>
+  </section>
+
+  <!-- Filtro por data -->
+  <section class="date-filter">
+    <div class="quick" id="quick-ranges">
+      <button data-range="today">HOJE</button>
+      <button data-range="yesterday">ONTEM</button>
+      <button data-range="lastweek">SEMANA ANTERIOR</button>
+      <button data-range="all" class="active">TUDO</button>
+    </div>
+    <div class="custom">
+      <input type="date" id="date-inicio" aria-label="Data inicial" />
+      <span class="sep">→</span>
+      <input type="date" id="date-fim" aria-label="Data final" />
+      <button id="apply-range">APLICAR</button>
+    </div>
+  </section>
+
+  <!-- Tabs + botão reload -->
+  <div class="tabs" id="tabs">
+    <button data-limit="30" class="active">TOP 30</button>
+    <button data-limit="100">TOP 100</button>
+    <button data-limit="500">TOP 500</button>
+    <button data-limit="5000">TODOS</button>
+    <button class="reload-btn" id="reload-btn" title="Recarrega os dados do killfeed em tempo real">↻ ATUALIZAR</button>
+  </div>
+
+  <!-- Scoreboard -->
+  <section class="board">
+    <div class="board-header">
+      <div>RANK</div>
+      <div>JOGADOR</div>
+      <div style="text-align:right">KILLS</div>
+      <div style="text-align:right">DEATHS</div>
+      <div style="text-align:right">K/D</div>
+      <div class="col-weapon">ARMA FAVORITA</div>
+    </div>
+    <div id="board-rows"><div class="empty-state">Carregando ranking…</div></div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ MODAL DE FICHA ═══════════════ -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

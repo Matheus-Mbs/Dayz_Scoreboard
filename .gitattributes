@@ -1,0 +1,6 @@
+# Normaliza quebra de linha: LF no repositório e na working tree.
+# Importante porque os scripts .sh rodam no Linux da VPS — CRLF quebraria o bash.
+* text=auto eol=lf
+
+# Garante explicitamente LF nos scripts de shell (não converter nunca).
+*.sh text eol=lf
