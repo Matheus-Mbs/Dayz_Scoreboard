@@ -8,11 +8,11 @@ package-lock.json
 !.env.example
 
 # Banco de dados (killfeed.db vive só na VPS; nunca commitar dado real de players)
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
+# *.db
+# *.db-shm
+# *.db-wal
+# *.sqlite
+# *.sqlite3
 
 # Exports/backfill temporários (o próprio import.js/dce-sync.sh geram e apagam,
 # mas cobre caso algo pare no meio ou rode localmente)
